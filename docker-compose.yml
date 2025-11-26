@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      # Ini pengganti -v tadi. Mapping folder backend laptop ke container
+      - ./backend:/app/backend
+    container_name: edubill_container
+
+    

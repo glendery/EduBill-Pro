@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blockchain Ledger</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        /* CSS KHUSUS HALAMAN INI */
+        .grid-container {
+            display: grid;
+            /* Instruksi: Ulangi kolom 5 kali dengan lebar rata (1 fraction) */
+            grid-template-columns: repeat(5, 1fr); 
+            gap: 20px; /* Jarak antar kartu */
+            padding: 20px;
+        }
+
+        /* Agar responsif di layar kecil (Laptop kecil/Tablet), turun jadi 3 atau 2 kolom */
+        @media (max-width: 1200px) {
+            .grid-container { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .grid-container { grid-template-columns: repeat(1, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div style="padding: 20px;">
+        <a href="/dashboard" style="color: white; text-decoration: none; font-weight: bold;">← Kembali ke Dashboard</a>
+        
+        <h2 style="text-align: center; margin-bottom: 30px;">
+            Transparency Ledger 
+            <span style="font-size: 14px; background: var(--gold); color: black; padding: 2px 8px; border-radius: 10px; vertical-align: middle;">
+                {{ chain|length }} Blocks
+            </span>
+        </h2>
+        
+        <div class="grid-container">
+            {% for block in chain %}
+            <div class="glass-card" style="padding: 15px; font-family: 'Courier New', monospace; font-size: 11px; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+                
+                <div style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; margin-bottom: 8px;">
+                    <div style="color: var(--gold); font-weight: bold; font-size: 14px;">BLOCK #{{ block.index }}</div>
+                    <div style="opacity: 0.6; font-size: 9px;">{{ block.timestamp }}</div>
+                </div>
+                
+                <div style="flex-grow: 1;">
+                    {% if block.transactions %}
+                        {% for tx in block.transactions %}
+                            <div style="margin-bottom: 8px;">
+                                <div style="color: #a29bfe;">FROM: {{ tx.sender }}</div>
+                                <div style="font-weight: bold;">AMT: Rp {{ "{:,.0f}".format(tx.amount) }}</div>
+                                <div style="opacity: 0.8; font-style: italic;">"{{ tx.description }}"</div>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <div style="text-align: center; opacity: 0.3; margin-top: 10px;">
+                            SYSTEM GENESIS BLOCK<br>(Inisialisasi)
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 8px; margin-top: 8px;">
+                    <div style="color: #aaa; font-size: 9px;">PREV HASH:</div>
+                    <div style="word-break: break-all; opacity: 0.5;">{{ block.previous_hash[:15] }}...</div>
+                    
+                    <div style="color: #2ecc71; font-size: 9px; margin-top: 4px;">CURRENT HASH:</div>
+                    <div style="word-break: break-all; color: white;">{{ block.proof * 9182 }}...x8</div>
+                </div>
+
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

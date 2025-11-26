@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard - EduBill Pro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="glass-card" style="border-radius: 0; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center;">
+        <h3>EduBill <span style="color: #fab1a0;">ADMIN PRO</span></h3>
+        <a href="/logout" style="color: white; text-decoration: none; font-size: 14px;">Keluar ➜</a>
+    </div>
+
+    <div class="container" style="margin-top: 30px;">
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">
+                    {% if category == 'success' %}✅{% elif category == 'error' %}❌{% else %}ℹ️{% endif %} 
+                    &nbsp; {{ message }}
+                </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="dashboard-grid" style="grid-template-columns: 1fr 1fr 1fr; margin-bottom: 30px;">
+            <div class="glass-card" style="text-align: center;">
+                <h4 style="margin:0; opacity: 0.7;">Total Siswa</h4>
+                <h2 style="margin: 10px 0; color: var(--gold);">{{ stats.students }}</h2>
+                <small style="font-size: 10px;">Terdaftar Aktif</small>
+            </div>
+            <div class="glass-card" style="text-align: center;">
+                <h4 style="margin:0; opacity: 0.7;">Pemasukan (Paid)</h4>
+                <h2 style="margin: 10px 0; color: #2ecc71;">Rp {{ "{:,.0f}".format(stats.income) }}</h2>
+                <small style="font-size: 10px;">Total Uang Masuk</small>
+            </div>
+            <div class="glass-card" style="text-align: center;">
+                <h4 style="margin:0; opacity: 0.7;">Tagihan Gantung</h4>
+                <h2 style="margin: 10px 0; color: #e74c3c;">{{ stats.pending }}</h2>
+                <small style="font-size: 10px;">Belum Lunas</small>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            
+            <div class="glass-card">
+                <h3 style="border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 10px; margin-top: 0;">📄 Terbitkan Tagihan Baru</h3>
+                <p style="font-size: 12px; opacity: 0.7; margin-bottom: 20px;">Kirim tagihan SPP, Uang Gedung, atau Ujian ke siswa tertentu.</p>
+                
+                <form action="/create_invoice" method="POST">
+                    <label style="font-size: 12px; font-weight: bold; color: var(--gold);">Pilih Siswa:</label>
+                    <select name="student_id" style="width: 100%; padding: 12px; margin-bottom: 15px; background: rgba(0,0,0,0.3); border: none; color: white; border-radius: 5px; cursor: pointer;">
+                        {% for s in students %}
+                        <option value="{{ s.id }}">{{ s.name }} — Kelas {{ s.class_name }}</option>
+                        {% endfor %}
+                    </select>
+
+                    <label style="font-size: 12px; font-weight: bold; color: var(--gold);">Judul Pembayaran:</label>
+                    <input type="text" name="title" placeholder="Contoh: Uang Seragam 2025" required>
+
+                    <label style="font-size: 12px; font-weight: bold; color: var(--gold);">Nominal (Rp):</label>
+                    <input type="number" name="amount" placeholder="Misal: 750000" required>
+
+                    <button type="submit" class="btn-main">🚀 KIRIM TAGIHAN</button>
+                </form>
+            </div>
+
+            <div class="glass-card" style="text-align: center; border: 1px solid var(--gold); display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                <div style="font-size: 50px; margin-bottom: 10px;">⛓️</div>
+                <h3>Blockchain Audit</h3>
+                <p style="font-size: 12px; opacity: 0.7;">Verifikasi integritas data pembayaran siswa secara transparan.</p>
+                
+                <div style="background: rgba(255, 215, 0, 0.1); padding: 10px 20px; border-radius: 10px; margin: 15px 0;">
+                    <span style="font-size: 12px;">Total Blok Terverifikasi:</span><br>
+                    <strong style="font-size: 24px; color: var(--gold);">{{ chain_len }}</strong>
+                </div>
+                
+                <a href="/ledger" class="btn-main" style="width: auto; padding: 10px 40px;">BUKA LEDGER</a>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

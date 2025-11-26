@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wali Murid Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="glass-card" style="border-radius: 0; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center;">
+        <h3>EduBill <span style="color: var(--gold);">Parent</span></h3>
+        <a href="/logout" style="color: #fab1a0; text-decoration: none; font-size: 14px;">Keluar ➜</a>
+    </div>
+
+    <div class="container" style="margin-top: 30px;">
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">
+                    {% if category == 'success' %}✅{% else %}ℹ️{% endif %} &nbsp; {{ message }}
+                </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="dashboard-grid">
+            <div>
+                <h4 style="opacity: 0.8; margin-bottom: 15px;">Kartu Pelajar Digital</h4>
+                
+                <div class="student-card">
+                    <div style="width: 40px; height: 30px; background: linear-gradient(45deg, #ffd700, #ffcc00); border-radius: 5px; margin-bottom: 20px; opacity: 0.8;"></div>
+                    
+                    <h2 style="margin: 0; text-transform: uppercase;">{{ student['name'] }}</h2>
+                    <p style="margin: 5px 0 25px 0; opacity: 0.8;">Kelas {{ student['class_name'] }}</p>
+                    
+                    <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+                        <div>
+                            <span style="font-size: 9px; opacity: 0.6; display: block;">STUDENT ID</span>
+                            <span style="letter-spacing: 2px; font-family: monospace;">{{ student['student_id_code'] }}</span>
+                        </div>
+                        <div style="background: white; padding: 2px; border-radius: 2px;">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=40x40&data={{ student['student_id_code'] }}" width="40" height="40" alt="QR">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card" style="margin-top: 20px; padding: 15px; font-size: 12px;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 10px; height: 10px; background: #2ecc71; border-radius: 50%; box-shadow: 0 0 5px #2ecc71;"></div>
+                        <span>Status Database: <b>Terhubung (Secure)</b></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; margin-bottom: 15px;">
+                    <h4 style="margin: 0;">📋 Tagihan Sekolah</h4>
+                    <span style="font-size: 10px; background: rgba(255,255,255,0.1); padding: 2px 8px; border-radius: 10px;">{{ bills|length }} Item</span>
+                </div>
+                
+                {% if not bills %}
+                    <div style="text-align: center; padding: 30px; opacity: 0.5;">
+                        <p>🎉 Tidak ada tagihan aktif.</p>
+                    </div>
+                {% endif %}
+                
+                {% for bill in bills %}
+                <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.2); padding: 15px; border-radius: 10px; margin-bottom: 10px; transition: 0.3s;">
+                    <div>
+                        <div style="font-weight: bold; font-size: 14px; margin-bottom: 3px;">{{ bill['title'] }}</div>
+                        
+                        <div style="color: var(--gold); font-size: 13px;">Rp {{ "{:,.0f}".format(bill['amount']) }}</div>
+                        
+                        <div style="font-size: 9px; opacity: 0.4; margin-top: 3px;">Terbit: {{ bill['created_at'] }}</div>
+                    </div>
+                    
+                    {% if bill['status'] == 'Unpaid' %}
+                        <form action="/pay/{{ bill['id'] }}" method="POST">
+                            <button class="badge-unpaid" style="border:none; cursor:pointer; font-weight: bold; padding: 8px 20px; transition: 0.2s;">
+                                BAYAR
+                            </button>
+                        </form>
+                    {% else %}
+                        <div style="text-align: right;">
+                            <span class="badge-paid" style="padding: 5px 15px;">LUNAS ✔</span>
+                            <div style="font-size: 9px; color: #2ecc71; margin-top: 5px;">Verified on Blockchain</div>
+                        </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

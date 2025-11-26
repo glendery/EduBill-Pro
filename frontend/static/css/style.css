@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+:root {
+    --primary: #6c5ce7;
+    --gold: #ffeaa7;
+    --glass: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at top right, #2d3436, #000000);
+    color: white;
+    min-height: 100vh;
+}
+
+/* Glassmorphism Card Style */
+.glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+
+/* Buttons & Inputs */
+.btn-main {
+    background: linear-gradient(90deg, var(--primary), #a29bfe);
+    border: none; padding: 10px 30px; color: white; border-radius: 30px;
+    cursor: pointer; font-weight: bold; width: 100%; margin-top: 10px;
+}
+input {
+    width: 100%; padding: 12px; margin-bottom: 10px;
+    background: rgba(0,0,0,0.3); border: none; color: white; border-radius: 5px; box-sizing: border-box;
+}
+
+/* Notifications / Alert */
+.alert {
+    padding: 15px; margin-bottom: 20px; border-radius: 10px; font-size: 14px;
+    display: flex; align-items: center; animation: slideDown 0.5s ease-out;
+}
+.alert-success { background: rgba(46, 204, 113, 0.2); border: 1px solid #2ecc71; color: #2ecc71; }
+.alert-error { background: rgba(231, 76, 60, 0.2); border: 1px solid #e74c3c; color: #e74c3c; }
+.alert-info { background: rgba(52, 152, 219, 0.2); border: 1px solid #3498db; color: #3498db; }
+
+@keyframes slideDown {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Hologram Student Card */
+.student-card {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    border-radius: 15px; padding: 20px; position: relative; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+.student-card::before {
+    content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: linear-gradient(transparent, rgba(255,255,255,0.1), transparent);
+    transform: rotate(45deg); animation: holo 3s infinite;
+}
+@keyframes holo {
+    0% { transform: translateY(-100%) rotate(45deg); }
+    100% { transform: translateY(100%) rotate(45deg); }
+}
+
+/* Flying Book Animation */
+.book-wrapper { position: absolute; top: 10%; left: 10%; animation: float 6s infinite; z-index: -1; }
+.book { width: 100px; height: 140px; background: var(--primary); border-radius: 4px 10px 10px 4px; transform: rotateY(-30deg); }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+.dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.badge-paid { background: #00b894; padding: 5px 10px; border-radius: 15px; font-size: 10px; }
+.badge-unpaid { background: #d63031; padding: 5px 10px; border-radius: 15px; font-size: 10px; }

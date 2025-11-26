@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - EduBill</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container" style="height: 100vh; display: flex; align-items: center; justify-content: center;">
+        <div class="glass-card" style="width: 400px; text-align: center;">
+            <h2>Daftar Akun Wali</h2>
+            
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form action="/register" method="POST">
+                <h4 style="text-align: left; margin-bottom: 5px; color: var(--gold);">Data Wali Murid</h4>
+                <input type="text" name="fullname" placeholder="Nama Lengkap Wali" required>
+                <input type="text" name="username" placeholder="Username" required>
+                <input type="password" name="password" placeholder="Password" required>
+                
+                <h4 style="text-align: left; margin: 15px 0 5px 0; color: var(--gold);">Data Siswa</h4>
+                <input type="text" name="child_name" placeholder="Nama Lengkap Anak" required>
+                <input type="text" name="child_class" placeholder="Kelas (Misal: 10 IPA 1)" required>
+
+                <button type="submit" class="btn-main">DAFTAR SEKARANG</button>
+            </form>
+            <p style="font-size: 12px; margin-top: 15px;">Sudah punya akun? <a href="/" style="color: var(--gold);">Login</a></p>
+        </div>
+    </div>
+</body>
+</html>

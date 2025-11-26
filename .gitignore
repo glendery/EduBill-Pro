@@ -1,0 +1,8 @@
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+edubill_pro_demo.db
+edubill_production.db
+chain_data.json
+.vscode/
